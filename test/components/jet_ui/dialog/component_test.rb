@@ -91,6 +91,14 @@ class JetUi::Dialog::ComponentTest < ViewComponent::TestCase
     assert_selector 'dialog.w-lg'
   end
 
+  def test_safelist_names_every_width
+    safelist = Rails.root.join('app/assets/stylesheets/jet_ui/safelist.txt').read
+
+    JetUi::Dialog::Component::SIZES.each do |size|
+      assert_includes safelist, %(class="w-#{size}")
+    end
+  end
+
   def test_dismissible_value_defaults_true
     render_inline(JetUi::Dialog::Component.new(id: 'my-dialog'))
 
