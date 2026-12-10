@@ -27,3 +27,5 @@
 @import "./jet_ui/dropdown.css";
 @import "./jet_ui/tooltip.css";
 @import "./jet_ui/popover.css";
+
+@source "./jet_ui/safelist.txt";
