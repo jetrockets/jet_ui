@@ -8,8 +8,8 @@
 
   .flash-item {
     @apply relative w-full py-3 pl-4 pr-12 text-sm rounded-xl text-white;
-    @apply md:max-w-lg md:w-fit;
-    min-width: 20rem;
+    min-width: min(20rem, 100%);
+    @apply md:max-w-lg md:w-fit md:min-w-80;
     opacity: 0;
     transform: translateX(25%);
     transition: opacity 300ms, transform 300ms;
