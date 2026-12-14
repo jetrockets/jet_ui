@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - Engine boot with ViewComponent 4.21+: register previews through `previews.paths` instead of the renamed `preview_paths` (ViewComponent 3 keeps using `preview_paths`)
 - `Flash` is announced by screen readers: the Turbo frame is now a polite live region (`role="status"`), and non-dismissible messages get the same 250 ms show delay as dismissible ones
+- `Dropdown` menu stays inside the viewport: it opens on the side with more room, and its height shrinks to that room, so a long menu scrolls and no item is cut off at the top or bottom of a short window
 
 ## [0.3.0] - 2026-09-11
 
