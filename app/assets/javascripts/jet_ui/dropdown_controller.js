@@ -66,18 +66,21 @@ export default class DropdownController extends Controller {
     const ref = this.element
     const floating = this.menuTarget
     const refRect = ref.getBoundingClientRect()
+    floating.style.maxHeight = ""
     const floatRect = floating.getBoundingClientRect()
     const viewport = { w: window.innerWidth, h: window.innerHeight }
     const gap = 5
 
     // Coordinates relative to the .dropdown parent (position: relative)
     let x = 0
-    let y = ref.offsetHeight + gap
 
-    // Flip up if overflows bottom viewport
-    if (refRect.bottom + gap + floatRect.height > viewport.h) {
-      y = -(floatRect.height + gap)
-    }
+    const spaceBelow = viewport.h - refRect.bottom - gap - 8
+    const spaceAbove = refRect.top - gap - 8
+    const flip = floatRect.height > spaceBelow && spaceAbove > spaceBelow
+    const height = Math.min(floatRect.height, flip ? spaceAbove : spaceBelow)
+    if (height < floatRect.height) floating.style.maxHeight = `${height}px`
+
+    const y = flip ? -(height + gap) : ref.offsetHeight + gap
 
     // Shift left if overflows right edge
     if (refRect.left + floatRect.width > viewport.w - 8) {
