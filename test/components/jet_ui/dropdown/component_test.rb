@@ -48,6 +48,18 @@ class JetUi::Dropdown::ComponentTest < ViewComponent::TestCase
     assert_selector 'a.dropdown__link-active'
   end
 
+  def test_active_link_is_marked_as_current_page
+    render_inline(JetUi::Dropdown::LinkComponent.new(url: '/path', active: true)) { 'Link' }
+
+    assert_selector 'a.dropdown__link[aria-current="page"]'
+  end
+
+  def test_inactive_link_has_no_aria_current
+    render_inline(JetUi::Dropdown::LinkComponent.new(url: '/path')) { 'Link' }
+
+    assert_no_selector 'a[aria-current]'
+  end
+
   def test_title_renders_h6
     render_inline(JetUi::Dropdown::TitleComponent.new) { 'Title' }
 
